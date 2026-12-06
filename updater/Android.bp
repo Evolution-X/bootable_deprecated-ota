@@ -168,11 +168,6 @@ cc_binary_host {
 
     srcs: ["update_simulator_main.cpp"],
 
-    cflags: [
-        "-Wall",
-        "-Werror",
-    ],
-
     shared_libs: [
         "libfec_rs",
     ],

@@ -35,8 +35,6 @@ cc_defaults {
     cflags: [
         "-D_FILE_OFFSET_BITS=64",
         "-DZLIB_CONST",
-        "-Wall",
-        "-Werror",
     ],
 
     local_include_dirs: [

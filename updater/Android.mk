@@ -40,7 +40,6 @@ updater_common_static_libraries := \
     libsparse \
     libsquashfs_utils \
     libbrotli \
-    libbz \
     libziparchive \
     libz_stable \
     libbase \
@@ -49,6 +48,13 @@ updater_common_static_libraries := \
     libcutils \
     libutils
 
+ifeq ($(RELEASE_USE_RUST_BZIP2), true)
+    updater_common_static_libraries += \
+	libbz_cc
+else
+    updater_common_static_libraries += \
+	libbz
+endif
 
 # Each library in TARGET_RECOVERY_UPDATER_LIBS should have a function
 # named "Register_<libname>()".  Here we emit a little C function that
